@@ -1,90 +1,58 @@
-# ZIRA AI — Landing Page
+<p align="center">
+  <img src=".github/capa.svg" width="100%" alt="ZIRA AI: landing page para escritórios de arquitetura e engenharia" />
+</p>
 
-Landing page para o ZIRA AI, plataforma de operação para escritórios de arquitetura e engenharia.
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=white&labelColor=000000" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-000000?style=for-the-badge&logo=css3&logoColor=white&labelColor=000000" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=white&labelColor=000000" alt="JavaScript" />
+</p>
 
-**Design system aplicado:** Linear (via [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)).
+## Sobre
+Landing page estática para a ZIRA AI, proposta de plataforma para escritórios de arquitetura e engenharia organizarem atendimento, equipe, obras e prazos. A página é bilíngue (português e inglês), com visual escuro baseado no design system da Linear. É a primeira versão do projeto, que depois evoluiu no repositório `m2-scale-landing-page`.
 
-## Estrutura
+## O que ele faz
+- Página única com seções de problema, fluxo de trabalho, equipe e chamada para agendamento
+- Alternância de idioma PT/EN (`assets/i18n.js`)
+- Mockups de dispositivos com telas do produto
+- Fundo animado em estilo chrome líquido e animações de texto e imagens
+- Formulário de agendamento que guarda os leads no `localStorage` do navegador, com envio opcional para um webhook HTTPS
+- Painel `admin.html` para ver os leads, protegido por um código no lado do cliente
+- Página de blog (`blog.html`), `robots.txt` e `sitemap.xml`
+- Cabeçalhos de segurança em `_headers` (CSP, X-Frame-Options, Permissions-Policy)
 
-```
-zira-ai-landing/
-├── index.html              # HTML + CSS + JS (single-file)
-├── DESIGN.md               # Linear design system aplicado neste projeto
-├── README.md
-├── design-system/          # Repo VoltAgent clonado (referência completa)
-└── assets/
-    ├── logo.png
-    ├── hero-bg.jpg
-    ├── zira-mascot.png
-    ├── problem-phone.png
-    ├── workflow-steps.png
-    └── calendar-laptop.png
-```
+## Tecnologias
+| Camada | Ferramentas |
+|---|---|
+| Front-end | HTML5, CSS puro, JavaScript sem framework |
+| Tipografia | Inter Variable e JetBrains Mono (Google Fonts) |
+| Verificação | `scripts/security-check.cjs` |
 
-## Por que Linear
-
-Match com o que você já vinha buscando: dark-mode-native, precisão tipográfica, brand
-accent reservado para interação, profundidade por luminância (não por sombra). Mesma
-linguagem de Vercel/Linear que apareceu nas referências do M2 ARK.
-
-## Tokens principais aplicados
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--surface-1` | `#08090a` | Background principal |
-| `--surface-2` | `#0f1011` | Nav, cards CTA |
-| `--text-primary` | `#f7f8f8` | Headlines (nunca `#ffffff`) |
-| `--text-secondary` | `#d0d6e0` | Body |
-| `--text-tertiary` | `#8a8f98` | Subtítulos, eyebrows |
-| `--brand-indigo` | `#5e6ad2` | CTAs primárias |
-| `--brand-violet` | `#7170ff` | Accent / "Zira AI" |
-| `--border-standard` | `rgba(255,255,255,0.08)` | Cards, frames |
-
-**Tipografia:** Inter Variable com `font-feature-settings: "cv01", "ss03"` (geometric
-alternates — assinatura visual da Linear). Peso `510` como default de UI, `590` para
-ênfase forte. Letter-spacing negativo agressivo nos display sizes
-(`-1.584px` em 72px).
-
-**JetBrains Mono** entra como fallback de Berkeley Mono (closed-source) nos eyebrows
-de seção (`/ Equipe`, `/ Fluxo`, etc.).
-
-## Mudanças visuais vs. versão anterior
-
-- Hero ganhou eyebrow pill com status-dot, subtítulo, e CTAs em ghost + indigo
-- Todas as imagens passam por "frames" — card translúcido com `border + ring shadow`
-- Bullets do "O problema" viraram cards com X-icon, em vez de lista plana
-- Bullets do "Saiba exatamente" viraram pills horizontais
-- Adicionado footer minimalista com mono-label
-- Glow ambiente indigo no topo da página (Linear-style halo)
-- Toda label/eyebrow usa mono font para reforçar precisão
-
-## Como rodar localmente
+## Como rodar
+Não há build. Sirva a pasta como site estático:
 
 ```bash
-# Python
-python3 -m http.server 8000
-# ou Node
 npx serve .
 ```
 
-## Stack
+Para verificar a configuração de segurança: `node scripts/security-check.cjs`.
 
-- HTML5 semântico
-- CSS puro (Flexbox + Grid, design tokens em `:root`)
-- Vanilla JS (toggle hamburger + IntersectionObserver para reveal do nav)
-- Sem frameworks, sem build step
-- Inter Variable + JetBrains Mono via Google Fonts
+## Estrutura
+```
+index.html        página principal
+admin.html        painel de leads
+blog.html         blog
+assets/           imagens, i18n, leads, animações, painel
+design-system/    referência do design system usada no visual
+DESIGN.md         tokens de design aplicados
+SECURITY.md       decisões e limites de segurança
+```
 
-## Responsividade
+O painel `admin.html` usa um código que fica no JavaScript do cliente, então é só uma barreira de conveniência. O `SECURITY.md` do projeto explica esse limite.
 
-- Desktop: ≥ 1025px (nav horizontal)
-- Tablet: ≤ 1024px (hamburger ativa)
-- Mobile: ≤ 768px (single column, padding reduzido)
+## Decisões de design
 
-## Próximos passos sugeridos
+As escolhas de layout, cores e textos da página estão registradas em [docs/decisoes-de-design.md](docs/decisoes-de-design.md).
 
-- Trocar `<a href="#">` da nav por rotas reais quando existirem
-- Adicionar `og:image` e meta tags de SEO
-- Otimizar PNGs grandes para WebP
-- Hospedar Inter Variable localmente para remover dependência externa
-- Considerar self-hostar [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/) (paid) para 100% fidelidade ao Linear
+---
+<sub>Feito por <a href="https://github.com/matheuscassiano07">Matheus Cassiano</a> · <a href="https://linkedin.com/in/matheus-cassiano-">LinkedIn</a></sub>
